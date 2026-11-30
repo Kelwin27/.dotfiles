@@ -39,7 +39,7 @@ let
   alterTop = lua ''hl.dsp.window.alter_zorder({ mode = "top" })'';
   fullscreen = lua ''hl.dsp.window.fullscreen({ mode = "fullscreen" })'';
   maximized = lua ''hl.dsp.window.fullscreen({ mode = "maximized" })'';
-  killActive = lua "hl.dsp.window.kill()";
+  killActive = lua "hl.dsp.window.close()";
   pseudo = lua "hl.dsp.window.pseudo()";
   toggleSplit = lua ''hl.dsp.layout("togglesplit")'';
   drag = lua "hl.dsp.window.drag()";
