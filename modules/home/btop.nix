@@ -11,5 +11,5 @@
     };
   };
 
-  home.packages = with pkgs; [ nvtopPackages.nvidia ];
+  home.packages = with pkgs; [ nvtop ];
 }

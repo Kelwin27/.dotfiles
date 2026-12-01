@@ -68,8 +68,8 @@ margin_edge = 6
 padding = 14
 widget_spacing = 6
 scale = 1.2
-font_scale = 1.0
-font_weight = 600
+font_scale = 1.1
+font_weight = 700
 auto_hide = false
 reserve_space = true
 
