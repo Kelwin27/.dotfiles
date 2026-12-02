@@ -5,8 +5,7 @@
     #audacity
     gimp
     #obs-studio
-    pavucontrol
-    soundwireserver
+    pwvucontrol
     video-trimmer
 
     ## Office

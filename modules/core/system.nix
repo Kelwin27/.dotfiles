@@ -27,7 +27,7 @@
   environment.systemPackages = with pkgs; [
     wget
     git
-    nvd # Nix/NixOS package version diff tool
+
     nix-du # Tool to determine which gc-roots take space in your nix store
     nix-btm # Bottom-like system monitor for nix
     nix-web # Web interface for the Nix store

@@ -46,12 +46,8 @@ in
         float = true;
         size = "850 500";
       })
-      (wr { class = "^(SoundWireServer)$"; } {
-        float = true;
-        size = "725 330";
-      })
       (floatOn { class = "^(org.gnome.FileRoller)$"; })
-      (floatOn { class = "^(org.pulseaudio.pavucontrol)$"; })
+      (floatOn { class = "^(com.saivert.pwvucontrol)$"; })
       (floatOn { class = "^(.sameboy-wrapped)$"; })
       (floatOn { class = "^(file_progress)$"; })
       (floatOn { class = "^(confirm)$"; })

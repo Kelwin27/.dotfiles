@@ -6,12 +6,12 @@
     eza # ls replacement
     fd # find replacement
     gping # ping with a graph
-    gtrash # rm replacement, put deleted files in system trash
+
     hexyl # hex viewer
     man-pages # extra man pages
     ncdu # disk space
     ripgrep # grep replacement
-    tldr # man for zummers
+
 
     ## Tools / useful cli
     asciinema # terminal demo
@@ -22,17 +22,17 @@
     caligula # User-friendly, lightweight TUI for disk imaging
     hyperfine # benchmarking tool
     pastel # cli to manipulate colors
-    swappy # snapshot editing tool
+
     tdf # cli pdf viewer
     tokei # project line counter
-    translate-shell # cli translator
+
     woomer # zoom monitor
     # yt-dlp-light
 
     ## TUI
     epy # ebook reader
     gtt # google translate TUI
-    toipe # typing test in the terminal
+
     ttyper # cli typing test
     yazi # terminal file manager, replaces nemo and superfile
 

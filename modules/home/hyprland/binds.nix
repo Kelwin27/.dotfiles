@@ -119,7 +119,6 @@ in
     (bind [ "SUPER" "SHIFT" ] "F" maximized)
     (bind [ "SUPER" ] "SPACE" (exec "toggle-float"))
     (bind [ "SUPER" ] "D" (exec "noctalia msg panel-toggle launcher"))
-    (bind [ "SUPER" "SHIFT" ] "S" (execWith "SoundWireServer" ''workspace = "5 silent"''))
     (bind [ "SUPER" ] "Escape" (exec "noctalia msg session lock"))
     (bind [ "SUPER" "SHIFT" ] "D" (
       exec "vesktop --enable-features=UseOzonePlatform --ozone-platform=wayland"

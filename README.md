@@ -72,7 +72,6 @@ Bar, launcher, notifications, lock screen, wallpaper picker, OSD and clipboard a
 | **Image Viewer**            | [imv][imv] |
 | **Media Player**            | [mpv][mpv] |
 | **Music Player**            | [audacious][audacious] |
-| **Audio Visualizer**        | [cava][cava] |
 | **Screen Recording**        | [wf-recorder][wf-recorder] |
 | **Color Picker**            | [hyprpicker][hyprpicker] |
 
@@ -87,7 +86,6 @@ Utils (EXPAND)
 - ```c```     $\rightarrow$ ```clear```
 - ```v```     $\rightarrow$ ```nvim```
 - ```cd```    $\rightarrow$ ```z```
-- ```tt```    $\rightarrow$ ```gtrash put```
 - ```cat```   $\rightarrow$ ```bat```
 - ```code```  $\rightarrow$ ```codium```
 - ```diff```  $\rightarrow$ ```delta --diff-so-fancy --side-by-side```
@@ -302,7 +300,6 @@ Keybindings
 
 ##### other
 - ```$mainMod, C, exec, hyprpicker -a```
-- ```$mainMod SHIFT, S, exec, hyprctl dispatch exec '[workspace 5 silent] SoundWireServer'```
 - ```$mainMod SHIFT, D, exec, vesktop --enable-features=UseOzonePlatform --ozone-platform=wayland```
 
 ##### system monitor
@@ -398,7 +395,6 @@ cd .dotfiles
 [VSCodium]: https://vscodium.com/
 [Neovim]: https://github.com/neovim/neovim
 [imv]: https://sr.ht/~exec64/imv/
-[cava]: https://github.com/karliss/cava
 [Maple Mono]: https://github.com/subframe7536/maple-font
 [NetworkManager]: https://wiki.gnome.org/Projects/NetworkManager
 [wf-recorder]: https://github.com/ammen99/wf-recorder
