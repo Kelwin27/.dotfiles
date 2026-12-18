@@ -38,7 +38,7 @@ in
       (wr { class = "^(${pdf})$"; } { workspace = "4"; })
       (wr { class = "^(Gimp-2.10)$"; } { workspace = "5"; })
       (wr { class = "^(Audacious)$"; } { workspace = "5"; })
-      (wr { class = "^(vesktop)$"; } { workspace = "10"; })
+      # (wr { class = "^(vesktop)$"; } { workspace = "10"; })
       (wr { class = "^(mpv)$"; } { idle_inhibit = "focus"; })
       (wr { class = "^(firefox)$"; } { idle_inhibit = "fullscreen"; })
       (floatOn { class = "^(org.gnome.Calculator)$"; })

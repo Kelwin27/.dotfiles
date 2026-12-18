@@ -101,7 +101,7 @@ Utils (EXPAND)
 - ```ll```    $\rightarrow$ ```eza --icons  -a --group-directories-first -1 --no-user --long --total-size```
 - ```la```    $\rightarrow$ ```ls -la```
 - ```tree```  $\rightarrow$ ```eza --icons --tree --group-directories-first```
-- ```clean-vesktop``` $\rightarrow$ ```rm -rf ~/.config/vesktop/sessionData/{Cache,Code Cache,GPUCache}```
+<!-- - ```clean-vesktop``` $\rightarrow$ ```rm -rf ~/.config/vesktop/sessionData/{Cache,Code Cache,GPUCache}``` -->
 </details>
 
 <details>
@@ -300,7 +300,7 @@ Keybindings
 
 ##### other
 - ```$mainMod, C, exec, hyprpicker -a```
-- ```$mainMod SHIFT, D, exec, vesktop --enable-features=UseOzonePlatform --ozone-platform=wayland```
+<!-- - ```$mainMod SHIFT, D, exec, vesktop --enable-features=UseOzonePlatform --ozone-platform=wayland``` -->
 
 ##### system monitor
 - ```$mainMod SHIFT, M, exec, toggle-resources```

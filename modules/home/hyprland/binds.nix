@@ -120,9 +120,9 @@ in
     (bind [ "SUPER" ] "SPACE" (exec "toggle-float"))
     (bind [ "SUPER" ] "D" (exec "noctalia msg panel-toggle launcher"))
     (bind [ "SUPER" ] "Escape" (exec "noctalia msg session lock"))
-    (bind [ "SUPER" "SHIFT" ] "D" (
-      exec "vesktop --enable-features=UseOzonePlatform --ozone-platform=wayland"
-    ))
+    # (bind [ "SUPER" "SHIFT" ] "D" (
+    #   exec "vesktop --enable-features=UseOzonePlatform --ozone-platform=wayland"
+    # ))
     (bind [ "SUPER" "SHIFT" ] "Escape" (exec "noctalia msg panel-toggle session"))
     (bind [ "SUPER" ] "P" pseudo)
     (bind [ "SUPER" ] "X" toggleSplit)
