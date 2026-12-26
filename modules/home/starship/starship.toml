@@ -1,0 +1,88 @@
+add_newline = true
+
+format = """
+[┌─](fg:#6e738d)\
+$directory\
+$git_branch\
+$git_status\
+[\uE0B0](fg:prev_bg)\
+$fill\
+$status\
+$cmd_duration\
+$jobs\
+$direnv\
+$python\
+$username\
+$hostname\
+$nix_shell\
+$time\
+$line_break\
+[└─ ](fg:#6e738d)[λ](fg:#f5a97f) """
+
+[fill]
+symbol = " "
+
+[directory]
+format = "[ $path ](fg:#24273a bg:#8aadf4)"
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = "…/"
+
+[git_branch]
+format = "[\uE0B0](fg:prev_bg bg:#a6da95)[ $branch ](fg:#24273a bg:#a6da95)"
+
+[git_status]
+conflicted = "~$count"
+untracked = "?$count"
+modified = "!$count"
+staged = "+$count"
+renamed = "»$count"
+deleted = "✘$count"
+stashed = "*$count"
+ahead = "⇡$count"
+behind = "⇣$count"
+diverged = "⇡$ahead_count⇣$behind_count"
+format = "([\uE0B0](fg:prev_bg bg:#eed49f)[ $all_status$ahead_behind ](fg:#24273a bg:#eed49f))"
+
+[status]
+disabled = false
+format = "$symbol"
+success_symbol = "[\uE0B2](fg:#363a4f)[ ✔ ](fg:#a6da95 bg:#363a4f)"
+symbol = "[\uE0B2](fg:#ed8796)[ ✘ $status ](fg:#181926 bg:#ed8796)"
+not_executable_symbol = "[\uE0B2](fg:#ed8796)[ ✘ $status ](fg:#181926 bg:#ed8796)"
+not_found_symbol = "[\uE0B2](fg:#ed8796)[ ✘ $status ](fg:#181926 bg:#ed8796)"
+sigint_symbol = "[\uE0B2](fg:#ed8796)[ ✘ $status ](fg:#181926 bg:#ed8796)"
+signal_symbol = "[\uE0B2](fg:#ed8796)[ ✘ $status ](fg:#181926 bg:#ed8796)"
+map_symbol = true
+
+[cmd_duration]
+min_time = 1000
+format = "[\uE0B2](fg:#f5a97f bg:prev_bg)[ $duration ](fg:#24273a bg:#f5a97f)"
+
+[jobs]
+symbol = "✦"
+format = "[\uE0B2](fg:#363a4f bg:prev_bg)[ $symbol$number ](fg:#8bd5ca bg:#363a4f)"
+
+[direnv]
+disabled = false
+format = "[\uE0B2](fg:#363a4f bg:prev_bg)[ direnv $loaded ](fg:#eed49f bg:#363a4f)"
+
+[python]
+format = "[\uE0B2](fg:#b7bdf8 bg:prev_bg)[ $virtualenv ](fg:#24273a bg:#b7bdf8)"
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+[username]
+format = "[\uE0B2](fg:#363a4f bg:prev_bg)[ $user ](fg:#eed49f bg:#363a4f)"
+
+[hostname]
+format = "[@$hostname ](fg:#eed49f bg:#363a4f)"
+
+[nix_shell]
+format = "[\uE0B2](fg:#7dc4e4 bg:prev_bg)[ \uF313 ](fg:#24273a bg:#7dc4e4)"
+
+[time]
+disabled = false
+time_format = "%H:%M"
+format = "[\uE0B2](fg:#363a4f bg:prev_bg)[ $time ](fg:#a5adcb bg:#363a4f)"
