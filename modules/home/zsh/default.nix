@@ -1,8 +1,10 @@
 { ... }:
 {
   imports = [
-    ./zsh.nix
-    ./zsh_alias.nix
-    ./zsh_keybinds.nix
+    ./options.nix # history, shell options, plugins
+    ./completion.nix # completion styles, fzf-tab
+    ./fzf.nix # fzf ** completion
+    ./keybinds.nix
+    ./aliases.nix
   ];
 }
