@@ -8,7 +8,6 @@ let
   inherit (pkgs.stdenv.hostPlatform) system;
 
   mcp-nixos = inputs.mcp-nixos.packages.${system}.default;
-  serena = inputs.serena.packages.${system}.default;
 
   # oc-init: кладёт в текущий каталог opencode.jsonc и AGENTS.md. Существующие не трогает.
   oc-init = pkgs.writeShellScriptBin "oc-init" ''
@@ -91,19 +90,6 @@ in
           command = [
             "gopls"
             "mcp"
-          ];
-          enabled = false;
-        };
-
-        # Символьная навигация и правки. Включать в больших репозиториях.
-        serena = {
-          type = "local";
-          command = [
-            (lib.getExe serena)
-            "start-mcp-server"
-            "--context"
-            "ide"
-            "--project-from-cwd"
           ];
           enabled = false;
         };

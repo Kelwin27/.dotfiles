@@ -20,7 +20,6 @@
     };
 
     mcp-nixos.url = "github:utensils/mcp-nixos";
-    serena.url = "github:oraios/serena";
   };
 
   outputs =

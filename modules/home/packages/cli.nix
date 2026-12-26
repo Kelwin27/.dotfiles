@@ -12,7 +12,6 @@
     ncdu # disk space
     ripgrep # grep replacement
 
-
     ## Tools / useful cli
     asciinema # terminal demo
     asciinema-agg # terminal demo in gif
@@ -27,7 +26,7 @@
     tokei # project line counter
 
     woomer # zoom monitor
-    # yt-dlp-light
+    yt-dlp
 
     ## TUI
     epy # ebook reader
@@ -70,7 +69,6 @@
     jq # JSON processor
     killall
     libnotify
-    mimeo
     openssl
     playerctl # controller for media players
     unzip

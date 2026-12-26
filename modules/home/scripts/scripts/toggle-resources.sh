@@ -21,7 +21,7 @@ addr=$(hyprctl clients -j 2> /dev/null |
         | .address // empty')
 
 if [[ -n "$addr" ]]; then
-    hyprctl dispatch closewindow "address:$addr" > /dev/null
+    hyprctl dispatch "hl.dsp.window.close({ window = \"address:$addr\" })" > /dev/null
 else
-    hyprctl dispatch exec "[float; size 1111 700] ghostty --title=$title -e btop" > /dev/null
+    hyprctl dispatch "hl.dsp.exec_cmd('ghostty --title=$title -e btop', { float = true, size = '1111 700' })" > /dev/null
 fi
