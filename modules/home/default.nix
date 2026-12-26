@@ -1,7 +1,6 @@
 { ... }:
 {
   imports = [
-    ./audacious.nix # music player
     ./bat.nix # better cat command
     ./browser.nix # zen browser + chromium
     ./btop.nix # resouces monitor

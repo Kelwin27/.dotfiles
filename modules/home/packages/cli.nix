@@ -59,6 +59,7 @@
     imv
     lowfi
     mpv # wrapped player (binary cache hit)
+    termusic # music player
     viu # pictures in fzf
 
     ## Utilities

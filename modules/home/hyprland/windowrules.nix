@@ -14,17 +14,7 @@ in
       (wr { float = true; } { border_size = 0; })
       (floatOn { class = "^(imv)$"; })
       (floatOn { class = "^(mpv)$"; })
-      (floatOn { class = "^(Audacious)$"; })
       (floatOn { title = "^(Transmission)$"; })
-      (wr { title = "^(Volume Control)$"; } {
-        float = true;
-        size = "700 450";
-        move = "40 55%";
-      })
-      (wr { title = "^(Firefox — Sharing Indicator)$"; } {
-        float = true;
-        move = "0 0";
-      })
       (wr { title = "^(Picture-in-Picture)$"; } {
         float = true;
         opacity = opaqueOpacity;
@@ -36,19 +26,15 @@ in
       (wr { class = "^(${browser})$"; } { workspace = "1"; })
       (wr { class = "^(codium)$"; } { workspace = "3"; })
       (wr { class = "^(${pdf})$"; } { workspace = "4"; })
-      (wr { class = "^(Gimp-2.10)$"; } { workspace = "5"; })
-      (wr { class = "^(Audacious)$"; } { workspace = "5"; })
       # (wr { class = "^(vesktop)$"; } { workspace = "10"; })
       (wr { class = "^(mpv)$"; } { idle_inhibit = "focus"; })
       (wr { class = "^(firefox)$"; } { idle_inhibit = "fullscreen"; })
-      (floatOn { class = "^(org.gnome.Calculator)$"; })
       (wr { class = "^(zenity)$"; } {
         float = true;
         size = "850 500";
       })
       (floatOn { class = "^(org.gnome.FileRoller)$"; })
       (floatOn { class = "^(com.saivert.pwvucontrol)$"; })
-      (floatOn { class = "^(.sameboy-wrapped)$"; })
       (floatOn { class = "^(file_progress)$"; })
       (floatOn { class = "^(confirm)$"; })
       (floatOn { class = "^(dialog)$"; })
@@ -61,13 +47,7 @@ in
       (floatOn { title = "^(branchdialog)$"; })
       (floatOn { title = "^(Confirm to replace files)$"; })
       (floatOn { title = "^(File Operation Progress)$"; })
-      (wr { class = "^(xwaylandvideobridge)$"; } {
-        opacity = "0.0 override";
-        no_anim = true;
-        no_initial_focus = true;
-        max_size = "1 1";
-        no_blur = true;
-      })
+
       (wr {
         float = false;
         workspace = "w[t1]";
