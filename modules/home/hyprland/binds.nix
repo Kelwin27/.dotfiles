@@ -129,6 +129,7 @@ in
     (bind [ "SUPER" ] "T" (exec "toggle-opacity"))
     (bind [ "SUPER" ] "E" (exec "${terminal} --title=files -e yazi"))
     (bind [ "ALT" ] "E" (execWith "${terminal} --title=files -e yazi" floatSize))
+    (bind [ "SUPER" ] "M" (exec "music"))
     (bind [ "SUPER" "SHIFT" ] "M" (exec "toggle-resources"))
     (bind [ "SUPER" "SHIFT" ] "T" (exec "noctalia msg bar-toggle"))
     (bind [ "SUPER" ] "C" (exec "hyprpicker -a"))
