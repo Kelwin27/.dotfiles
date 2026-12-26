@@ -23,6 +23,7 @@
       pkgs.vimPlugins.nvim-treesitter.builtGrammars.dockerfile
       pkgs.vimPlugins.nvim-treesitter.builtGrammars.sql
       pkgs.vimPlugins.nvim-treesitter.builtGrammars.rust
+      pkgs.vimPlugins.nvim-treesitter.builtGrammars.toml
       pkgs.vimPlugins.nvim-treesitter.builtGrammars.java
     ];
 

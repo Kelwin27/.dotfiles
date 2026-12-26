@@ -61,6 +61,22 @@
       treesitter.enable = true;
     };
 
+    rust = {
+      enable = true;
+      lsp.enable = true; # rust-analyzer (provided by nvf)
+      treesitter.enable = true;
+      format.enable = false; # formatting via rust-analyzer/LSP
+      dap.enable = false; # avoids pulling codelldb/lldb
+    };
+
+    toml = {
+      enable = true;
+      lsp.enable = true; # taplo
+      treesitter.enable = true;
+      format.enable = false; # formatting via LSP (formatOnSave is already enabled)
+      extraDiagnostics.enable = false;
+    };
+
     #scala = {
     #  enable = true;
     #  lsp.enable = true;
