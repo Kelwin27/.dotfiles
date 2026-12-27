@@ -58,7 +58,7 @@ Bar, launcher, notifications, lock screen, wallpaper picker, OSD and clipboard a
 | **Window Manager**          | [Hyprland][Hyprland] |
 | **Desktop Shell**           | [Noctalia][Noctalia] (bar, launcher, notifications, lock, wallpaper, OSD, clipboard) |
 | **Terminal Emulator**       | [Ghostty][Ghostty] |
-| **Shell**                   | [zsh][zsh] + [powerlevel10k][powerlevel10k] |
+| **Shell**                   | [zsh][zsh] + [starship][starship] |
 | **Text Editor**             | [VSCodium][VSCodium] + [Neovim][Neovim] |
 | **Browser**                 | [Zen Browser][Zen Browser] + Chromium |
 | **Network Management**      | [NetworkManager][NetworkManager] |
@@ -71,7 +71,7 @@ Bar, launcher, notifications, lock screen, wallpaper picker, OSD and clipboard a
 | **Icons**                   | [Papirus-Dark][Papirus-Dark] |
 | **Image Viewer**            | [imv][imv] |
 | **Media Player**            | [mpv][mpv] |
-| **Music Player**            | [audacious][audacious] |
+| **Music Player**            | [termusic][termusic] |
 | **Screen Recording**        | [wf-recorder][wf-recorder] |
 | **Color Picker**            | [hyprpicker][hyprpicker] |
 
@@ -91,6 +91,7 @@ Utils (EXPAND)
 - ```diff```  $\rightarrow$ ```delta --diff-so-fancy --side-by-side```
 - ```less```  $\rightarrow$ ```bat```
 - ```f```     $\rightarrow$ ```yazi```
+- ```oc```    $\rightarrow$ ```opencode```
 - ```py```    $\rightarrow$ ```python```
 - ```dsize``` $\rightarrow$ ```du -hs```
 - ```pdf```   $\rightarrow$ ```tdf```
@@ -110,9 +111,9 @@ Nixos (EXPAND)
 </summary>
 
 - ```cdnix``` $\rightarrow$ ```cd ~/nixos-config && codium ~/nixos-config```
-- ```ns```    $\rightarrow$ ```nom-shell --run zsh```
-- ```nd```    $\rightarrow$ ```nom develop --command zsh```
-- ```nb```    $\rightarrow$ ```nom build```
+- ```ns```    $\rightarrow$ ```nix-shell --run zsh```
+- ```nd```    $\rightarrow$ ```nix develop --command zsh```
+- ```nb```    $\rightarrow$ ```nix build```
 - ```nhc```   $\rightarrow$ ```nh clean all```
 - ```nht```   $\rightarrow$ ```nh os test```
 - ```nhs```   $\rightarrow$ ```nh os switch```
@@ -237,7 +238,7 @@ maxfetch.sh
 music.sh 
 </summary>
 
-**Description:** This script is for managing Audacious (music player). If Audacious is currently running, it will be killed (stopping the music); otherwise, it will start Audacious in the 5th workspace and resume the music. 
+**Description:** This script manages the TUI music player (termusic). If a music window is already open, it stops playback, closes the window, and terminates `termusic-server`; otherwise it starts `termusic-server` (MPV backend), opens `termusic` in a Ghostty window on workspace 7, and resumes playback.
 
 **Usage:** ```music```
 </details>
@@ -302,7 +303,8 @@ Keybindings
 - ```$mainMod, C, exec, hyprpicker -a```
 <!-- - ```$mainMod SHIFT, D, exec, vesktop --enable-features=UseOzonePlatform --ozone-platform=wayland``` -->
 
-##### system monitor
+##### system monitor and music
+- ```$mainMod, M, exec, music```
 - ```$mainMod SHIFT, M, exec, toggle-resources```
 
 ##### screenshot
@@ -386,11 +388,11 @@ cd .dotfiles
 [Hyprland]: https://github.com/hyprwm/Hyprland
 [Noctalia]: https://github.com/noctalia-dev/noctalia
 [Ghostty]: https://ghostty.org/
-[powerlevel10k]: https://github.com/romkatv/powerlevel10k
+[starship]: https://starship.rs/
 [Btop]: https://github.com/aristocratos/btop
 [yazi]: https://github.com/sxyazi/yazi
 [zsh]: https://ohmyz.sh/
-[audacious]: https://audacious-media-player.org/
+[termusic]: https://github.com/tramhao/termusic
 [mpv]: https://github.com/mpv-player/mpv
 [VSCodium]: https://vscodium.com/
 [Neovim]: https://github.com/neovim/neovim
