@@ -86,6 +86,11 @@ in
       type = "Application";
       startupNotify = false;
     };
+    desktopEntries."org.neovim.nvim" = {
+      name = "Neovim";
+      exec = "nvim %F";
+      noDisplay = true;
+    };
     configFile."mimeapps.list".force = true;
     mimeApps = {
       enable = true;
