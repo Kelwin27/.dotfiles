@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+readonly nodpi_proxy="http://127.0.0.1:8881"
 declare -A stations=(
-  [girl]="https://www.youtube.com/live/jfKfPfyJRdk?si=OF0HKrYFFj33BzMo"
+  [girl]="https://www.youtube.com/live/rFZHOHl-L8A"
   # [synth]="https://..."
   # [jazz]="https://..."
 )
@@ -66,4 +67,7 @@ fi
 stop
 [[ "$playing" == "$station" ]] && exit 0
 
-runbg mpv --no-video "${marker}${station}" "${stations[$station]}"
+runbg mpv --no-video \
+  --http-proxy="$nodpi_proxy" \
+  --ytdl-raw-options="proxy=$nodpi_proxy" \
+  "${marker}${station}" "${stations[$station]}"

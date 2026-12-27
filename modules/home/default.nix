@@ -25,6 +25,7 @@
     ./vscodium # vscode fork
     ./yazi # terminal file manager
     ./xdg-mimes.nix # xdg config
+    ./yt-dlp.nix # yt-dlp via NoDPI proxy
     ./zsh # shell
   ];
 }

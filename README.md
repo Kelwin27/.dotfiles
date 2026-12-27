@@ -197,7 +197,7 @@ record.sh
 lofi.sh 
 </summary>
 
-**Description:** This script manages lofi radio streams in mpv (`--no-video`, window title `lofi-radio:<station>`). With no arguments it toggles the default `girl` station; passing another station switches to it, and passing the currently playing station stops playback. Only mpv windows marked with `lofi-radio:` are affected.
+**Description:** This script manages lofi radio streams in mpv (`--no-video`, window title `lofi-radio:<station>`). The default `girl` station is the live Lofi Girl hip hop radio (`https://www.youtube.com/live/rFZHOHl-L8A`); with no arguments it toggles it, passing another station switches to it, and passing the currently playing station stops playback. Playback goes through NoDPI. Only mpv windows marked with `lofi-radio:` are affected.
 
 **Usage:** ```lofi```, ```lofi -s <station>```, ```lofi -l``` (list stations), ```lofi -x``` (stop), ```lofi -h``` (help)
 </details>

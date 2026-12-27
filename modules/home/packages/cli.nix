@@ -27,7 +27,6 @@
     tokei # project line counter
 
     woomer # zoom monitor
-    yt-dlp
 
     ## TUI
     epy # ebook reader
