@@ -7,20 +7,58 @@ let
 
   key = mods: name: lua ''"${lib.concatStringsSep " + " (mods ++ [ name ])}"'';
 
-  bind = mods: name: dsp: {
-    _args = [
-      (key mods name)
-      dsp
-    ];
+  # Readable labels for the Super+F1 window: Hyprland call -> label
+  labels = {
+    "focus({ direction = " = "focus: ";
+    "focus({ window = " = "focus window: ";
+    "focus({ workspace = " = "go to workspace ";
+    "window.move({ direction = " = "move window: ";
+    "window.move({ workspace = " = "send window to workspace ";
+    "window.move({ x = " = "nudge window: x = ";
+    "window.resize({ x = " = "resize window: x = ";
+    "window.close()" = "close window";
+    "window.pseudo()" = "toggle pseudo-tiling";
+    "window.drag()" = "drag window";
+    "window.resize()" = "resize window with mouse";
+    "window.fullscreen({ mode = \"fullscreen\" })" = "toggle fullscreen";
+    "window.fullscreen({ mode = \"maximized\" })" = "toggle maximize";
+    "window.alter_zorder({ mode = \"top\" })" = "raise window";
+    "layout(\"togglesplit\")" = "toggle split direction";
+    ", follow = false" = "";
+    ", relative = true" = "";
+    " })" = "";
+    "\"" = "";
   };
+
+  # The label is derived from the bind's own dispatcher
+  describe =
+    dsp:
+    let
+      call = lib.removePrefix "hl.dsp." dsp.expr;
+      parts = builtins.match ''exec_cmd\("(.*)"(, [{].*[}])?\)'' call;
+      rules = toString (builtins.elemAt parts 1);
+      suffix =
+        if lib.hasInfix "float" rules then
+          " (floating)"
+        else if lib.hasInfix "fullscreen" rules then
+          " (fullscreen)"
+        else
+          "";
+    in
+    if parts == null then
+      lib.replaceStrings (builtins.attrNames labels) (builtins.attrValues labels) call
+    else
+      builtins.head parts + suffix;
 
   bindWith = opts: mods: name: dsp: {
     _args = [
       (key mods name)
       dsp
-      opts
+      (opts // { description = describe dsp; })
     ];
   };
+
+  bind = bindWith { };
 
   exec = cmd: lua "hl.dsp.exec_cmd(${j cmd})";
   execWith = cmd: rules: lua "hl.dsp.exec_cmd(${j cmd}, { ${rules} })";
