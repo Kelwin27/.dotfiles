@@ -44,18 +44,33 @@ start_music() {
     'hl.dsp.exec_cmd("ghostty --gtk-single-instance=false --title=music -e termusic --backend mpv", { workspace = "7 silent" })' \
     >/dev/null
 
-  (
-    for ((i = 0; i < 80; i++)); do
-      player="$(get_termusic_player)"
+  watch_music </dev/null >/dev/null 2>&1 &
+}
 
-      if [[ -n "$player" ]]; then
-        playerctl --player="$player" play >/dev/null 2>&1 || true
-        exit 0
-      fi
+watch_music() {
+  local i player
 
-      sleep 0.1
-    done
-  ) </dev/null >/dev/null 2>&1 &
+  for ((i = 0; i < 80; i++)); do
+    [[ -n "$(get_music_window_address)" ]] && break
+    sleep 0.1
+  done
+
+  for ((i = 0; i < 80; i++)); do
+    player="$(get_termusic_player)"
+
+    if [[ -n "$player" ]]; then
+      playerctl --player="$player" play >/dev/null 2>&1 || true
+      break
+    fi
+
+    sleep 0.1
+  done
+
+  while [[ -n "$(get_music_window_address)" ]]; do
+    sleep 1
+  done
+
+  pkill -TERM -u "$UID" -x termusic-server >/dev/null 2>&1 || true
 }
 
 close_music() {
