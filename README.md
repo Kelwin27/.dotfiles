@@ -33,7 +33,6 @@
    <img width="1920" height="1080" alt="Screenshot_2026_10_12_at_22h17m41s-region" src="https://github.com/user-attachments/assets/77c36663-da2d-4546-98df-fe38cc071399" style="margin-bottom: 15px;"/><br>
    <img width="1920" height="1080" alt="Screenshot_2026_10_12_at_22h22m57s-region" src="https://github.com/user-attachments/assets/a2a196e1-549b-4619-a9aa-f2e60a93bf05" style="margin-bottom: 15px;"/><br>
 </p>
-</details>
 
 # 🗃️ Overview
 
@@ -51,7 +50,7 @@
 
 ## 📓 Components
 
-Bar, launcher, notifications, lock screen, wallpaper picker, OSD and clipboard all come from a single Noctalia shell.
+Bar, launcher, notifications, lock screen, wallpaper picker, OSD, clipboard and the keybind cheatsheet all come from a single Noctalia shell (the cheatsheet uses the `kenn/keybind-cheatsheet` plugin).
 
 |                             | NixOS + Hyprland                                                                              |
 | --------------------------- | :---------------------------------------------------------------------------------------------:
@@ -185,22 +184,12 @@ toggle-float.sh
 
 <details>
 <summary>
-show-keybinds.sh 
-</summary>
-
-**Description:** This script opens the keybind list. Noctalia has no generic overlay, so the list is rendered as a small floating zenity window.
-
-**Usage:** ```show-keybinds```
-</details>
-
-<details>
-<summary>
 record.sh 
 </summary>
 
-**Description:** This script records the screen and converts the result to an optimised ```.gif```.
+**Description:** This script records the screen or a selected area with `wf-recorder` (up to 600 seconds) and saves the result as `~/Videos/<timestamp>.mp4` without a save dialog. ```record gif``` also converts it to an optimised ```.gif``` (palettegen + gifsicle). Stopping the recording copies the file to the clipboard.
 
-**Usage:** ```record```
+**Usage:** ```record screen```, ```record area```, ```record gif``` or ```record stop```
 </details>
 
 <details>
@@ -208,9 +197,9 @@ record.sh
 lofi.sh 
 </summary>
 
-**Description:** This script toggles a lofi video stream. If mpv is already running, it is killed, otherwise the stream is started.
+**Description:** This script manages lofi radio streams in mpv (`--no-video`, window title `lofi-radio:<station>`). With no arguments it toggles the default `girl` station; passing another station switches to it, and passing the currently playing station stops playback. Only mpv windows marked with `lofi-radio:` are affected.
 
-**Usage:** ```lofi```
+**Usage:** ```lofi```, ```lofi -s <station>```, ```lofi -l``` (list stations), ```lofi -x``` (stop), ```lofi -h``` (help)
 </details>
 
 <details>
@@ -238,9 +227,19 @@ maxfetch.sh
 music.sh 
 </summary>
 
-**Description:** This script manages the TUI music player (termusic). If a music window is already open, it stops playback, closes the window, and terminates `termusic-server`; otherwise it starts `termusic-server` (MPV backend), opens `termusic` in a Ghostty window on workspace 7, and resumes playback.
+**Description:** This script manages the TUI music player (termusic). If a music window is already open, it stops playback, closes the window, and terminates `termusic-server`; otherwise it starts `termusic-server` (MPV backend), opens `termusic` in a Ghostty window on workspace 7, and resumes playback. A background watcher stops `termusic-server` once the music window is closed.
 
 **Usage:** ```music```
+</details>
+
+<details>
+<summary>
+toggle-resources.sh 
+</summary>
+
+**Description:** This script toggles a floating Ghostty window running `btop` (1111x700), matched by its `resources` window title.
+
+**Usage:** ```toggle-resources```
 </details>
 
 <details>
@@ -255,15 +254,18 @@ runbg.sh
 
 ## ⌨️ Keybinds
 
-View all keybinds by pressing ```$mainMod F1``` and wallpaper picker by pressing ```$mainMod, W```. By default ```$mainMod``` is the ```SUPER``` key. 
+View all keybinds by pressing ```$mainMod F1``` and wallpaper picker by pressing ```$mainMod, W```. By default ```$mainMod``` is the ```SUPER``` key. The cheatsheet is rendered by the Noctalia `kenn/keybind-cheatsheet` plugin, which parses the Lua bindings in `modules/home/hyprland/binds.nix` (`hyprland_parser = "lua"`).
 
 <details>
 <summary>
 Keybindings 
 </summary>
 
+> [!NOTE]
+> Key combinations below are listed in legacy Hyprland notation; the actual config uses Lua dispatchers (`hl.dsp.*`) in `modules/home/hyprland/binds.nix`, with human-readable `description` labels used by the cheatsheet.
+
 ##### show keybinds list
-- ```$mainMod, F1, exec, show-keybinds```
+- ```$mainMod, F1, exec, noctalia msg panel-toggle kenn/keybind-cheatsheet:cheatsheet```
 
 ##### launcher and shell
 - ```$mainMod, D, exec, noctalia msg panel-toggle launcher```
@@ -281,7 +283,7 @@ Keybindings
 - ```$mainMod SHIFT, V, exec, codium```
 
 ##### window management
-- ```$mainMod, Q, killactive```
+- ```$mainMod, Q, hl.dsp.window.close()``` (closes the active window only)
 - ```$mainMod, F, fullscreen, 0```
 - ```$mainMod SHIFT, F, fullscreen, 1```
 - ```$mainMod, Space, exec, toggle-float```
@@ -318,16 +320,16 @@ Keybindings
 - ```$mainMod, left/right/up/down```
 - ```$mainMod, h/j/k/l```
 
-##### float / tile the focused window
-- ```CTRL ALT, up, exec, focuswindow floating```
-- ```CTRL ALT, down, exec, focuswindow tiled```
+##### focus floating / tiled window
+- ```CTRL ALT, up, exec, hl.dsp.focus({ window = "floating" })```
+- ```CTRL ALT, down, exec, hl.dsp.focus({ window = "tiled" })```
 
 ##### switch workspace
 - ```$mainMod, 1 … 0```
 
-##### same as above, but switch to the workspace
+##### move active window to workspace (without following)
 - ```$mainMod SHIFT, 1 … 0```
-- ```$mainMod CTRL, c, movetoworkspace, empty```
+- ```$mainMod CTRL, c, hl.dsp.window.move({ workspace = "empty" })```
 
 ##### move window
 - ```$mainMod SHIFT, left/right/up/down```
