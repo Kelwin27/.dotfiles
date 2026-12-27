@@ -29,10 +29,6 @@ in
       # (wr { class = "^(vesktop)$"; } { workspace = "10"; })
       (wr { class = "^(mpv)$"; } { idle_inhibit = "focus"; })
       (wr { class = "^(${browser})$"; } { idle_inhibit = "fullscreen"; })
-      (wr { class = "^(zenity)$"; } {
-        float = true;
-        size = "850 500";
-      })
       (floatOn { class = "^(org.gnome.FileRoller)$"; })
       (floatOn { class = "^(com.saivert.pwvucontrol)$"; })
       (floatOn { class = "^(file_progress)$"; })

@@ -16,7 +16,7 @@ ui_scale = 1.2
 enabled = true
 directory = "@dataHome@/wallpapers"
 fill_mode = "crop"
-transition = [ "fade" ]
+transition = ["fade"]
 transition_duration = 1500
 
 [wallpaper.default]
@@ -27,7 +27,7 @@ enabled = true
 blurred_desktop = false
 blur_intensity = 0.5
 tint_intensity = 0.3
-transition = [ "fade" ]
+transition = ["fade"]
 transition_duration = 1500
 # monitors  = [ "eDP-1" ]  # empty shows on every output
 
@@ -79,13 +79,13 @@ radius_top_right = 20
 radius_bottom_left = 20
 radius_bottom_right = 20
 
-start = [ "group:nav" ]
-center = [ "clock" ]
-end = [ "group:metrics", "group:sys", "group:notif", "session" ]
+start = ["group:nav"]
+center = ["clock"]
+end = ["group:metrics", "group:sys", "group:notif", "session"]
 
 [[bar.main.capsule_group]]
 id = "nav"
-members = [ "launcher", "workspaces" ]
+members = ["launcher", "workspaces"]
 fill = "surface_container"
 opacity = 0.9
 radius = 12.0
@@ -95,7 +95,7 @@ id = "metrics"
 # infix marker: expands to `disk` with its own separator on the desktop and to
 # nothing on the laptop. a group fixes its membership, so it cannot span a whole
 # list entry the way this marker did while the widgets sat ungrouped.
-members = [ "cpu", "memory", @diskWidget@"gpu" ]
+members = ["cpu", "memory", "@diskWidget@", "gpu"]
 fill = "surface_container"
 opacity = 0.9
 radius = 12.0
@@ -107,20 +107,20 @@ accordion_direction = "end"
 
 [[bar.main.capsule_group]]
 id = "sys"
-members = [ "tray", "network", "volume", "battery" ]
+members = ["tray", "network", "volume", "battery"]
 fill = "surface_container"
 opacity = 0.9
 radius = 12.0
 
 [[bar.main.capsule_group]]
 id = "notif"
-members = [ "keyboard_layout", "clipboard", "notifications" ]
+members = ["keyboard_layout", "clipboard", "notifications"]
 fill = "surface_container"
 opacity = 0.9
 radius = 12.0
 
 [widget.clock]
-tooltip_format = "%A, %d %B %Y" 
+tooltip_format = "%A, %d %B %Y"
 
 [widget.cpu]
 type = "sysmon"
@@ -185,3 +185,10 @@ annotate = true
 save_to_file = false
 copy_to_clipboard = true
 show_cursor = false
+
+[plugins]
+enabled = ["kenn/keybind-cheatsheet"]
+
+[plugin_settings."kenn/keybind-cheatsheet"]
+hyprland_parser = "lua"
+hyprland_lua_config = "~/.config/hypr/no-scan.lua"

@@ -14,10 +14,10 @@ lib.mkIf (host != "vm") {
   xdg.configFile."noctalia/config.toml" = {
     text =
       lib.replaceStrings
-        [ "@dataHome@" "@diskWidget@" ]
+        [ "@dataHome@" "\"@diskWidget@\"," ]
         [
           config.xdg.dataHome
-          (if host == "desktop" then "\"disk\", " else "")
+          (if host == "desktop" then "\"disk\"," else "")
         ]
         (builtins.readFile ./config.toml);
   };

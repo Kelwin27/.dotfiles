@@ -18,6 +18,5 @@
     gnome-disk-utility
     papers # pdf reader
     file-roller # archivator
-    zenity # for navigate with z
   ];
 }

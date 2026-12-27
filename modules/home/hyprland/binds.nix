@@ -144,7 +144,7 @@ let
 in
 {
   wayland.windowManager.hyprland.settings.bind = [
-    (bind [ "SUPER" ] "F1" (exec "show-keybinds"))
+    (bind [ "SUPER" ] "F1" (exec "noctalia msg panel-toggle kenn/keybind-cheatsheet:cheatsheet"))
 
     (bind [ "SUPER" ] "RETURN" (exec terminal))
     (bind [ "ALT" ] "RETURN" (execWith terminal floatSize))
