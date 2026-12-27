@@ -11,7 +11,6 @@ let
     # office = [ "libreoffice.desktop" ];
     pdf = [ "org.gnome.Papers.desktop" ];
     terminal = [ "ghostty.desktop" ];
-    archive = [ "org.gnome.FileRoller.desktop" ];
   };
 
   mimeMap = {
@@ -68,12 +67,6 @@ let
     # ];
     pdf = [ "application/pdf" ];
     terminal = [ "terminal" ];
-    archive = [
-      "application/zip"
-      "application/rar"
-      "application/7z"
-      "application/*tar"
-    ];
   };
 
   associations =

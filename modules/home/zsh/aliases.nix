@@ -38,6 +38,11 @@ let
     nhu = "nh os switch --update";
   };
 
+  archive = {
+    compress = "ouch compress"; # compress FILE... out.zip
+    extract = "ouch decompress"; # extract ARCHIVE...
+  };
+
   python = {
     piv = "python -m venv .venv";
     psv = "source .venv/bin/activate";
@@ -53,5 +58,5 @@ let
   ) devShells;
 in
 {
-  programs.zsh.shellAliases = general // listing // nix // python // devAliases;
+  programs.zsh.shellAliases = general // listing // nix // python // archive // devAliases;
 }

@@ -72,7 +72,7 @@
     libnotify
     openssl
     playerctl # controller for media players
-    unzip
+    ouch # compress / extract any archive
     wl-clipboard # clipboard utils for wayland (wl-copy, wl-paste)
     xdg-utils
   ];

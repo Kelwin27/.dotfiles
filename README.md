@@ -71,6 +71,7 @@ Bar, launcher, notifications, lock screen, wallpaper picker, OSD, clipboard and 
 | **Image Viewer**            | [imv][imv] |
 | **Media Player**            | [mpv][mpv] |
 | **Music Player**            | [termusic][termusic] |
+| **Archiver**                | [ouch][ouch] |
 | **Screen Recording**        | [wf-recorder][wf-recorder] |
 | **Color Picker**            | [hyprpicker][hyprpicker] |
 
@@ -121,6 +122,15 @@ Nixos (EXPAND)
 
 <details>
 <summary>
+Archive (EXPAND)
+</summary>
+
+- ```compress``` $\rightarrow$ ```ouch compress```
+- ```extract```   $\rightarrow$ ```ouch decompress```
+</details>
+
+<details>
+<summary>
 Python (EXPAND)
 </summary>
 
@@ -131,26 +141,6 @@ Python (EXPAND)
 ## 🛠️ Scripts
 
 All the scripts are in ```modules/home/scripts/scripts/``` and are auto-exported as packages by ```modules/home/scripts/scripts.nix``` — each ```*.sh``` becomes a command named after the file with the extension stripped.
-
-<details>
-<summary>
-extract.sh 
-</summary>
-
-**Description:** This script extracts a ```tar.gz``` archive. The archive path is passed as the first argument.
-
-**Usage:** ```extract <archive_file>```
-</details>
-
-<details>
-<summary>
-compress.sh 
-</summary>
-
-**Description:** This script compresses a file or a folder into a ```tar.gz``` archive in the current directory, named after the selected file or folder. Names with spaces are supported.
-
-**Usage:** ```compress <file>``` or ```compress <folder>```
-</details>
 
 <details>
 <summary>
@@ -395,6 +385,7 @@ cd .dotfiles
 [yazi]: https://github.com/sxyazi/yazi
 [zsh]: https://ohmyz.sh/
 [termusic]: https://github.com/tramhao/termusic
+[ouch]: https://github.com/ouch-org/ouch
 [mpv]: https://github.com/mpv-player/mpv
 [VSCodium]: https://vscodium.com/
 [Neovim]: https://github.com/neovim/neovim

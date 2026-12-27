@@ -29,7 +29,6 @@ in
       # (wr { class = "^(vesktop)$"; } { workspace = "10"; })
       (wr { class = "^(mpv)$"; } { idle_inhibit = "focus"; })
       (wr { class = "^(${browser})$"; } { idle_inhibit = "fullscreen"; })
-      (floatOn { class = "^(org.gnome.FileRoller)$"; })
       (floatOn { class = "^(com.saivert.pwvucontrol)$"; })
       (floatOn { class = "^(file_progress)$"; })
       (floatOn { class = "^(confirm)$"; })
@@ -40,9 +39,6 @@ in
       (floatOn { class = "^(confirmreset)$"; })
       (floatOn { title = "^(Open File)$"; })
       (floatOn { title = "^(File Upload)$"; })
-      (floatOn { title = "^(branchdialog)$"; })
-      (floatOn { title = "^(Confirm to replace files)$"; })
-      (floatOn { title = "^(File Operation Progress)$"; })
 
       (wr {
         float = false;

@@ -5,18 +5,12 @@
     #gimp
     #obs-studio
     pwvucontrol
-    video-trimmer
-
-    ## Office
-    #libreoffice
 
     ##Torrent
     transmission_4-gtk
 
     ## Utility
-    dconf-editor
     gnome-disk-utility
     papers # pdf reader
-    file-roller # archivator
   ];
 }
