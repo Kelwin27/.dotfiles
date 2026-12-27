@@ -112,8 +112,8 @@ Nixos (EXPAND)
 
 - ```cdnix``` $\rightarrow$ ```cd ~/nixos-config && codium ~/nixos-config```
 - ```ns```    $\rightarrow$ ```nix-shell --run zsh```
-- ```nd```    $\rightarrow$ ```nix develop --command zsh```
-- ```nb```    $\rightarrow$ ```nix build```
+- ```nd```    $\rightarrow$ ```rom develop -- --command zsh```
+- ```nb```    $\rightarrow$ ```rom build```
 - ```nhc```   $\rightarrow$ ```nh clean all```
 - ```nht```   $\rightarrow$ ```nh os test```
 - ```nhs```   $\rightarrow$ ```nh os switch```
@@ -138,7 +138,7 @@ All the scripts are in ```modules/home/scripts/scripts/``` and are auto-exported
 extract.sh 
 </summary>
 
-**Description:** This script extracts ```tar.gz``` archives in the current directory.
+**Description:** This script extracts a ```tar.gz``` archive. The archive path is passed as the first argument.
 
 **Usage:** ```extract <archive_file>```
 </details>
@@ -148,7 +148,7 @@ extract.sh
 compress.sh 
 </summary>
 
-**Description:** This script compresses a file or a folder into a ```tar.gz``` archive which is created in the current directory with the name of the chosen file or folder. 
+**Description:** This script compresses a file or a folder into a ```tar.gz``` archive in the current directory, named after the selected file or folder. Names with spaces are supported.
 
 **Usage:** ```compress <file>``` or ```compress <folder>```
 </details>
@@ -178,7 +178,7 @@ toggle-opacity.sh
 toggle-float.sh 
 </summary>
 
-**Description:** This script floats the focused window, resizes it to 1111x700 and centers it.
+**Description:** This script toggles floating for the focused window. When the window becomes floating, it is resized to 1111x700 and centered; when it returns to tiling, its tiled size is left unchanged.
 
 **Usage:** ```toggle-float```
 </details>

@@ -21,6 +21,7 @@
     caligula # User-friendly, lightweight TUI for disk imaging
     hyperfine # benchmarking tool
     pastel # cli to manipulate colors
+    rom # nix build monitor
 
     tdf # cli pdf viewer
     tokei # project line counter

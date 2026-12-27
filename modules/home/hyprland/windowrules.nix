@@ -22,13 +22,13 @@ in
       })
       (wr { title = "^(.*imv.*)$"; } { opacity = opaqueOpacity; })
       (wr { title = "^(.*mpv.*)$"; } { opacity = opaqueOpacity; })
-      (wr { class = "zen"; } { opacity = opaqueOpacity; })
+      (wr { class = "^(${browser})$"; } { opacity = opaqueOpacity; })
       (wr { class = "^(${browser})$"; } { workspace = "1"; })
       (wr { class = "^(codium)$"; } { workspace = "3"; })
       (wr { class = "^(${pdf})$"; } { workspace = "4"; })
       # (wr { class = "^(vesktop)$"; } { workspace = "10"; })
       (wr { class = "^(mpv)$"; } { idle_inhibit = "focus"; })
-      (wr { class = "^(firefox)$"; } { idle_inhibit = "fullscreen"; })
+      (wr { class = "^(${browser})$"; } { idle_inhibit = "fullscreen"; })
       (wr { class = "^(zenity)$"; } {
         float = true;
         size = "850 500";

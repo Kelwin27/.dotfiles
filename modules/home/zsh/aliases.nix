@@ -30,8 +30,8 @@ let
   nix = {
     cdnix = "cd ${flake} && codium ${flake}";
     ns = "nix-shell --run zsh";
-    nd = "nix develop --command zsh";
-    nb = "nix build";
+    nd = "rom develop -- --command zsh";
+    nb = "rom build";
     nhc = "nh clean all";
     nht = "nh os test";
     nhs = "nh os switch";
@@ -49,7 +49,7 @@ let
     csharp = "csharp_env";
   };
   devAliases = lib.mapAttrs (
-    _: dir: "cd ${flake}/enviroment/${dir} && nix develop --command zsh"
+    _: dir: "cd ${flake}/enviroment/${dir} && rom develop -- --command zsh"
   ) devShells;
 in
 {
