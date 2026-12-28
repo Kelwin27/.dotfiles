@@ -19,10 +19,6 @@
 
     setOptions = [ "HIST_VERIFY" ];
 
-    sessionVariables = {
-      MICRO_TRUECOLOR = 1;
-    };
-
     plugins = [
       {
         name = "fzf-tab";

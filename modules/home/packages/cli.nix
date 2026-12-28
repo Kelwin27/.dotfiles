@@ -45,7 +45,6 @@
     asciiquarium-transparent
     cbonsai
     cmatrix
-    countryfetch
     cowsay
     figlet
     fortune

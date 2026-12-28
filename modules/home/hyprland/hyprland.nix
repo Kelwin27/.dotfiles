@@ -3,14 +3,10 @@
 {
   home.packages = with pkgs; [
     hyprpicker
-    grim
     slurp
     wf-recorder
     glib
-    wayland
-    direnv
 
-    adwaita-qt
     adwaita-qt6
   ];
   systemd.user.targets.hyprland-session.Unit.Wants = [

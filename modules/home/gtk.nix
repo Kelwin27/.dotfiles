@@ -18,7 +18,6 @@ in
 {
   fonts.fontconfig.enable = true;
   home.packages = with pkgs; [
-    nerd-fonts.fira-code
     nerd-fonts.symbols-only
     twemoji-color-font
     noto-fonts-color-emoji
