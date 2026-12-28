@@ -4,9 +4,9 @@ let
   theme = import ./theme.nix;
   treesitter = import ./treesitter.nix { inherit pkgs; };
   lang = import ./languages.nix;
-  lsp = import ./lsp.nix { inherit lib; };
+  lsp = import ./lsp.nix;
   util = import ./utility.nix;
-  dashboard = import ./dashboard.nix { inherit pkgs lib; };
+  dashboard = import ./dashboard.nix;
 in
 {
   programs.nvf = {

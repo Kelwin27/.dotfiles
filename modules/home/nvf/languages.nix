@@ -77,24 +77,12 @@
       extraDiagnostics.enable = false;
     };
 
-    #scala = {
-    #  enable = true;
-    #  lsp.enable = true;
-    #  treesitter.enable = true;
-    #};
-
     typescript = {
       enable = true;
       extensions.ts-error-translator.enable = true;
       extraDiagnostics.enable = false; # refers to vim/nvim-lint/linters
       format.enable = false;
       lsp.enable = true;
-      treesitter.enable = true;
-    };
-
-    csharp = {
-      enable = true;
-      lsp.enable = false;
       treesitter.enable = true;
     };
   };
