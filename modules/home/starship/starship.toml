@@ -13,7 +13,6 @@ $fill\
 $status\
 $cmd_duration\
 $jobs\
-$direnv\
 $python\
 $username\
 $hostname\
@@ -90,10 +89,6 @@ format = "[\uE0B2](fg:#f5a97f bg:prev_bg)[ $duration ](fg:#24273a bg:#f5a97f)"
 [jobs]
 symbol = "\uF013"
 format = "[\uE0B2](fg:#363a4f bg:prev_bg)[ $symbol( $number) ](fg:#8bd5ca bg:#363a4f)"
-
-[direnv]
-disabled = false
-format = "[\uE0B2](fg:#363a4f bg:prev_bg)[ direnv $loaded ](fg:#eed49f bg:#363a4f)"
 
 [python]
 format = "[\uE0B2](fg:#b7bdf8 bg:prev_bg)[ $virtualenv \uE73C ](fg:#24273a bg:#b7bdf8)"
