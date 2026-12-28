@@ -17,7 +17,6 @@
     asciinema-agg # terminal demo in gif
     binsider # binary analizer
     bitwise # cli tool for bit / hex manipulation
-    broot # tree files view
     caligula # User-friendly, lightweight TUI for disk imaging
     hyperfine # benchmarking tool
     pastel # cli to manipulate colors

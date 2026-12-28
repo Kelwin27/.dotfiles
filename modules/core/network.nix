@@ -1,4 +1,4 @@
-{ pkgs, host, ... }:
+{ host, ... }:
 {
   networking = {
     hostName = "${host}";
@@ -30,6 +30,4 @@
       ];
     };
   };
-
-  environment.systemPackages = with pkgs; [ networkmanagerapplet ];
 }
