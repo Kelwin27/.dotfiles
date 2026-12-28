@@ -28,7 +28,6 @@ let
   };
 
   nix = {
-    cdnix = "cd ${flake} && codium ${flake}";
     ns = "nix-shell --run zsh";
     nd = "rom develop -- --command zsh";
     nb = "rom build";
@@ -43,20 +42,14 @@ let
     extract = "ouch decompress"; # extract ARCHIVE...
   };
 
-  python = {
-    piv = "python -m venv .venv";
-    psv = "source .venv/bin/activate";
-  };
-
-  # alias name = directory in ${flake}/enviroment
   devShells = {
     web = "web_env";
-    csharp = "csharp_env";
   };
+
   devAliases = lib.mapAttrs (
     _: dir: "cd ${flake}/enviroment/${dir} && rom develop -- --command zsh"
   ) devShells;
 in
 {
-  programs.zsh.shellAliases = general // listing // nix // python // archive // devAliases;
+  programs.zsh.shellAliases = general // listing // nix // archive // devAliases;
 }

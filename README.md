@@ -110,7 +110,6 @@ Utils (EXPAND)
 Nixos (EXPAND)
 </summary>
 
-- ```cdnix``` $\rightarrow$ ```cd ~/nixos-config && codium ~/nixos-config```
 - ```ns```    $\rightarrow$ ```nix-shell --run zsh```
 - ```nd```    $\rightarrow$ ```rom develop -- --command zsh```
 - ```nb```    $\rightarrow$ ```rom build```
@@ -127,15 +126,6 @@ Archive (EXPAND)
 
 - ```compress``` $\rightarrow$ ```ouch compress```
 - ```extract```   $\rightarrow$ ```ouch decompress```
-</details>
-
-<details>
-<summary>
-Python (EXPAND)
-</summary>
-
-- ```piv``` $\rightarrow$ ```python -m venv .venv```
-- ```psv``` $\rightarrow$ ```source .venv/bin/activate```
 </details>
 
 ## 🛠️ Scripts
