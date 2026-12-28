@@ -30,9 +30,8 @@
 
   systemd.user.services.nodpi = {
     description = "NoDPI Service";
-    after = [ "network.target" ];
+    unitConfig.ConditionPathExists = "${nodpiPath}";
     serviceConfig = {
-      ConditionPathExists = "${nodpiPath}";
       ExecStart = "${pkgs.python3}/bin/python ${nodpiPath}/src/main.py --blacklist ${nodpiPath}/blacklist.txt -q";
       Restart = "on-failure";
       RestartSec = 5;
