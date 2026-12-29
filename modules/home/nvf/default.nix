@@ -7,6 +7,7 @@ let
   lsp = import ./lsp.nix;
   util = import ./utility.nix;
   dashboard = import ./dashboard.nix;
+  autocmds = import ./autocmds.nix { inherit lib; };
 in
 {
   programs.nvf = {
@@ -20,9 +21,11 @@ in
       lsp
       util
       dashboard
+      autocmds
       {
         viAlias = false;
         vimAlias = true;
+
         autocomplete.blink-cmp = {
           enable = true;
         };
