@@ -64,5 +64,9 @@
       format.enable = false;
       extraDiagnostics.enable = false;
     };
+    tsx = {
+      enable = true;
+      format.enable = false;
+    };
   };
 }
